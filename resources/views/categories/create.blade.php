@@ -1,21 +1,25 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Tambah Kategori') }}
+        </h2>
+    </x-slot>
 
-@section('content')
-    <div class="card">
-        <div class="card-header">Tambah Kategori Baru</div>
-        <div class="card-body">
-            <form action="{{ route('categories.store') }}" method="POST">
-                @csrf
-                <div class="mb-3">
-                    <label for="name" class="form-label">Nama Kategori</label>
-                    <input type="text" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}">
-                    @error('name')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    <form action="{{ route('categories.store') }}" method="POST">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label">Nama Kategori</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <a href="{{ route('categories.index') }}" class="btn btn-secondary">Batal</a>
+                    </form>
                 </div>
-                <button type="submit" class="btn btn-primary">Simpan Kategori</button>
-                <a href="{{ route('categories.index') }}" class="btn btn-secondary">Batal</a>
-            </form>
+            </div>
         </div>
     </div>
-@endsection
+</x-app-layout>
